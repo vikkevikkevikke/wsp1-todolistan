@@ -14,7 +14,11 @@ class App < Sinatra::Base
     end
 
     get '/' do        
-        erb(:'todos/index')
+        redirect('/todos')
     end
 
+    get '/todos' do
+        @todos = db.execute("SELECT * FROM todos")
+        erb(:'todos/index')
+    end
 end

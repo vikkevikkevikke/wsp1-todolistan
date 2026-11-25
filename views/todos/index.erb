@@ -1,1 +1,13 @@
-<img src="/img/glhf.png">
+<h1>ToDo-lista</h1>
+
+<div class="todo-grid">
+  <% @todos.each do |todo| %>
+    <div class="todo-card">
+      <h3>
+        <%= todo['name'] %>
+      </h3>
+        <p><%= todo['description'] %></p>
+      <h5><button>Färdig</button></h5>
+    </div>
+  <% end %>
+</div>
