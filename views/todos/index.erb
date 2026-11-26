@@ -1,13 +1,16 @@
-<h1>ToDo-lista</h1>
+<div class="container">
+  <h1>ToDo-lista</h1>
 
-<div class="todo-grid">
-  <% @todos.each do |todo| %>
-    <div class="todo-card">
-      <h3>
-        <%= todo['name'] %>
-      </h3>
+  <a href="/todos/new">Ny produkt</a>
+
+  <div class="todo-grid">
+    <% @todos.each do |todo| %>
+      <div class="todo-card">
+        <h3><%= todo['name'] %></h3>
         <p><%= todo['description'] %></p>
-      <h5><button>Färdig</button></h5>
-    </div>
-  <% end %>
+
+        <a href="/todos/<%= todo['id'] %>/edit">Ändra</a>
+      </div>
+    <% end %>
+  </div>
 </div>

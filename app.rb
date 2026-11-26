@@ -22,3 +22,20 @@ class App < Sinatra::Base
         erb(:'todos/index')
     end
 end
+
+get '/todos/:id/edit' do |id|
+    @todo = db.execute('SELECT * FROM todos WHERE id = ?', [id]).first
+    erb :'todos/edit'
+end
+
+post '/todos/:id/update' do |id|
+  name = params['todo_name']
+  description = params['todo_description']
+
+db.execute(
+  'UPDATE todos SET name = ?, description = ? WHERE id = ?',
+  [name, description, id]
+    )
+
+    redirect '/todos'
+end
