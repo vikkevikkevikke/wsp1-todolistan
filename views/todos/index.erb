@@ -10,6 +10,10 @@
         <p><%= todo['description'] %></p>
 
         <a href="/todos/<%= todo['id'] %>/edit">Ändra</a>
+
+        <form action="/todos/<%= todo['id'] %>/delete" method="post">
+          <input type="submit" value="Radera">
+        </form>
       </div>
     <% end %>
   </div>
